@@ -123,3 +123,23 @@ for (const poster of document.querySelectorAll('.church-video-poster[data-video-
 
   poster.addEventListener('click', playVideo);
 }
+
+const homeSections = document.querySelectorAll(
+  '.church-home-intro .church-split > *, .church-home-worship .church-split > *, ' +
+  '.church-home-blog .church-section-heading, .church-home-blog .church-card, .church-newsletter'
+);
+
+if (homeSections.length && 'IntersectionObserver' in window &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('church-in-view');
+      sectionObserver.unobserve(entry.target);
+    }
+  }, { threshold: .12 });
+
+  for (const section of homeSections) {
+    if (section.getBoundingClientRect().top >= window.innerHeight) sectionObserver.observe(section);
+  }
+}

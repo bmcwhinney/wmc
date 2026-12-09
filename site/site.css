@@ -631,3 +631,47 @@ main .gallery-masonry-item img {
   .church-card-featured img.church-card-logo { width: 100%; height: 100%; aspect-ratio: auto; }
   .church-card-featured .church-card-copy h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes church-arrive {
+    from { opacity: .55; translate: 0 .65rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes church-menu-arrive {
+    from { opacity: .6; translate: 0 -.3rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  .church-hero-content { animation: church-arrive 480ms ease-out both; }
+  .church-hero-frame { animation: church-arrive 620ms 70ms ease-out both; }
+  .church-in-view { animation: church-arrive 480ms ease-out; }
+  .church-nav-list details[open] > .church-subnav { animation: church-menu-arrive 180ms ease-out; }
+
+  .church-button,
+  .church-card > a,
+  .church-anniversary-link {
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 180ms ease, translate 180ms ease;
+  }
+  .church-link-arrow { transition: translate 180ms ease; }
+  .church-video-poster img { transition: scale 350ms ease; }
+  .church-video-caption { transition: background-color 160ms ease, scale 180ms ease; }
+
+  .church-button:active { translate: 0 1px; }
+  .church-card > a:focus-visible { translate: 0 -2px; }
+  a:focus-visible .church-link-arrow { translate: .18rem 0; }
+  .church-article-back:focus-visible .church-link-arrow { translate: -.18rem 0; }
+
+  @media (hover: hover) {
+    .church-card > a:hover,
+    .church-anniversary-link:hover { translate: 0 -3px; }
+    a:hover .church-link-arrow { translate: .18rem 0; }
+    .church-article-back:hover .church-link-arrow { translate: -.18rem 0; }
+    .church-video-poster:hover img { scale: 1.045; }
+    .church-video-poster:hover .church-video-caption { scale: 1.035; }
+  }
+
+  @media (max-width: 1080px) {
+    .church-navigation:not([hidden]) { animation: church-menu-arrive 180ms ease-out; }
+  }
+}
