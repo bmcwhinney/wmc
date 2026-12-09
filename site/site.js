@@ -102,3 +102,24 @@ for (const highlight of document.querySelectorAll('.sqsrte-text-highlight[data-t
   new ResizeObserver(syncUnderline).observe(highlight.closest('.sqs-html-content') || highlight.parentElement);
   document.fonts.ready.then(syncUnderline);
 }
+
+for (const poster of document.querySelectorAll('.church-video-poster[data-video-id]')) {
+  function playVideo(event) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+
+    const player = document.createElement('iframe');
+    player.className = 'church-video';
+    player.title = poster.dataset.videoTitle;
+    player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(poster.dataset.videoId)}?autoplay=1`;
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    poster.before(player);
+    poster.className = 'church-video-source';
+    poster.textContent = 'Watch on YouTube';
+    poster.removeEventListener('click', playVideo);
+    player.focus();
+  }
+
+  poster.addEventListener('click', playVideo);
+}

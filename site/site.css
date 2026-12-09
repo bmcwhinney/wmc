@@ -12,14 +12,16 @@ body.sqs-seven-one {
 .blog-item[hidden] { display: none !important; }
 
 :root {
-  --church-ink: #241b27;
-  --church-accent: #8d2444;
+  --church-ink: #28201c;
+  --church-accent: #892a42;
   --church-paper: #fffdfb;
-  --church-line: #e8dfdf;
-  --church-plum: #302338;
-  --church-tint: #f8edf0;
-  --church-radius: .8rem;
-  --church-section-space: clamp(2.5rem, 6vw, 5rem);
+  --church-line: #e6dad3;
+  --church-plum: #39262e;
+  --church-tint: #f6ece7;
+  --church-cream: #f7eee2;
+  --church-display: Georgia, "Times New Roman", serif;
+  --church-radius: 1rem;
+  --church-section-space: clamp(2.6rem, 6vw, 5.5rem);
   --church-shell-width: min(100% - clamp(2rem, 8vw, 8rem), 74rem);
 }
 
@@ -42,11 +44,11 @@ body.sqs-seven-one {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 7rem;
+  min-height: 6.1rem;
 }
 
 .church-brand { flex: none; }
-.church-brand img { display: block; width: 6rem; height: auto; }
+.church-brand img { display: block; width: 5.2rem; height: auto; }
 .church-skip {
   position: absolute;
   left: 1rem;
@@ -96,7 +98,7 @@ main :is(a, button, input, select, textarea):focus-visible {
 .church-navigation details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .church-nav-list :is(a:hover, summary:hover, a[aria-current]),
 .church-nav-list :is(details[open], .has-current-page) > summary {
-  background: #f8edf0;
+  background: var(--church-tint);
   color: var(--church-accent);
 }
 .church-nav-list .church-subnav {
@@ -140,57 +142,102 @@ main :is(a, button, input, select, textarea):focus-visible {
 }
 
 .church-hero {
-  background: #f4eeeb;
+  background: var(--church-cream);
   color: var(--church-ink);
+  border-bottom: 1px solid var(--church-line);
 }
 .church-hero-layout {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, .94fr);
   align-items: center;
-  gap: clamp(1.5rem, 5vw, 5rem);
-  padding-block: clamp(1.5rem, 5vw, 4.5rem);
+  gap: clamp(1.6rem, 6vw, 5.75rem);
+  padding-block: clamp(2rem, 5vw, 4.85rem);
+}
+.church-hero h1,
+.church-page-heading h1,
+.church-section h2,
+.church-body h2,
+.church-card h3,
+.church-utility h1 {
+  font-family: var(--church-display);
+  font-weight: 400;
+  letter-spacing: -.035em;
 }
 .church-hero h1 {
-  max-width: 15ch;
   margin: 0;
   color: inherit;
-  font-size: clamp(2.25rem, 4.65vw, 4.5rem);
-  line-height: 1.02;
-  letter-spacing: -.035em;
-  text-wrap: balance;
+  font-size: clamp(2.65rem, 6.1vw, 5.7rem);
+  line-height: .98;
+  text-wrap: pretty;
 }
-.church-hero p { max-width: 36ch; margin: 1rem 0 0; color: inherit; }
-.church-hero-link { display: inline-flex; align-items: center; margin-top: 1.25rem; text-decoration: none; }
+.church-hero h1 span {
+  display: block;
+  margin-block-end: .24em;
+  color: var(--church-accent);
+  font-size: .47em;
+  font-style: italic;
+  letter-spacing: -.015em;
+}
+.church-hero p { max-width: 34ch; margin: 1.2rem 0 0; color: inherit; }
+.church-hero p.church-location {
+  margin: 0 0 1.15rem;
+  color: #67474b;
+  font-weight: 700;
+  font-size: .77rem;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.church-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.2rem; margin-top: 1.4rem; }
+.church-hero-link { display: inline-flex; align-items: center; text-decoration: none; }
+.church-hero-frame {
+  --church-arch: 49% 49% .8rem .8rem / 30% 30% .8rem .8rem;
+  padding: .45rem;
+  border-radius: var(--church-arch);
+  border: 1px solid #cbb4a6;
+}
 .church-hero-photo {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 1.03;
   object-fit: cover;
-  border-radius: var(--church-radius);
+  object-position: left center;
+  border-radius: var(--church-arch);
 }
 @media (max-width: 46rem) {
   .church-hero-layout { grid-template-columns: minmax(0, 1fr); }
+  .church-hero h1 { max-width: 13ch; }
+  .church-hero-frame { max-width: 32rem; }
   .church-hero-photo { aspect-ratio: 4 / 3; }
 }
 
-.church-footer { background: var(--church-plum); color: var(--church-paper); border-top: 1px solid #53445c; }
+.church-footer { background: var(--church-plum); color: var(--church-paper); }
 .church-footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1.5rem 3rem;
-  padding-block: clamp(2rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
+  gap: clamp(1.4rem, 4vw, 3rem);
+  padding-block: clamp(2.25rem, 5vw, 4rem) 1.3rem;
 }
 .church-footer p { margin: 0; color: inherit; }
+.church-footer strong { font-family: var(--church-display); font-size: 1.27em; font-weight: 400; }
 .church-footer address { margin-top: .45rem; font-style: normal; }
-.church-footer nav { display: grid; align-content: start; gap: .45rem; }
+.church-footer nav { display: grid; align-content: start; justify-items: start; gap: .45rem; }
 .church-footer a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
-.church-footer a:hover { color: #ffd58c; }
+.church-footer a:hover { color: #ffcf9a; }
+.church-footer-credit {
+  grid-column: 1 / -1;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid #705762;
+  font-size: .85rem;
+  color: #f4dbd6;
+}
+@media (max-width: 35rem) {
+  .church-footer-inner { grid-template-columns: minmax(0, 1fr); }
+}
 
 .church-intro { max-width: 42ch; }
 
-.church-intro p { font-size: clamp(1.05rem, 2vw, 1.3rem); margin: 0 0 1rem; }
+.church-intro p { font-size: clamp(1rem, 1.6vw, 1.18rem); margin: .8rem 0 1rem; }
 .church-text-link { color: var(--church-accent); text-decoration: underline; text-underline-offset: .2em; font-weight: 700; }
 
 body.sqs-seven-one { overflow-wrap: anywhere; }
@@ -200,7 +247,7 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
 }
 .church-page-heading {
   padding-block: clamp(1.8rem, 5vw, 4rem);
-  background: var(--church-tint);
+  background: var(--church-cream);
   color: var(--church-ink);
   border-block-end: 1px solid var(--church-line);
 }
@@ -219,7 +266,7 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
 .church-body,
 .church-section { padding-block: clamp(1.75rem, 5vw, 4.5rem); }
 .church-section { padding-block: var(--church-section-space); }
-.church-section h2 { font-size: clamp(1.65rem, 3.3vw, 2.7rem); }
+.church-section h2 { font-size: clamp(2rem, 4.2vw, 3.6rem); }
 .church-body { display: grid; gap: clamp(1rem, 3vw, 2rem); }
 .church-reading { max-width: 48rem; }
 .church-prose :is(h2,h3,h4) { margin-block: 1.4em .55em; }
@@ -247,7 +294,13 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
 }
 .church-photo-grid { margin-top: 1rem; align-items: start; }
-.church-room { border-top: 1px solid var(--church-line); padding-top: 1.5rem; }
+.church-room {
+  padding: clamp(1rem, 3vw, 2.25rem);
+  border: 1px solid var(--church-line);
+  border-radius: var(--church-radius);
+  background: var(--church-paper);
+}
+.church-room .church-photo { aspect-ratio: 4 / 3; object-fit: cover; }
 .church-room .church-prose { margin-top: .8rem; }
 .church-event-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
 .church-event {
@@ -287,7 +340,7 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
   border-radius: var(--church-radius);
   background: var(--church-ink);
 }
-.church-home-blog { background: #f6f1ee; border-bottom: 1px solid var(--church-line); }
+.church-home-blog { background: var(--church-cream); border-bottom: 1px solid var(--church-line); }
 .church-section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; margin-bottom: clamp(1rem, 3vw, 1.75rem); }
 .church-section-heading a { font-weight: 700; }
 .church-newsletter {
@@ -308,10 +361,11 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
   color: var(--church-ink);
   text-decoration: none;
   border: 1px solid var(--church-line);
-  border-radius: .65rem;
+  border-radius: var(--church-radius);
   overflow: hidden;
   background: var(--church-paper);
 }
+.church-card > a:hover { border-color: #b3828d; }
 .church-card > a:hover :is(h2,h3) { color: var(--church-accent); text-decoration: underline; }
 .church-card > a:not(:has(img)) { justify-content: center; min-height: 8rem; background: var(--church-tint); }
 .church-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
@@ -319,7 +373,7 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
 .church-card-excerpt { max-width: 28ch; margin: .65rem 0 0; font-size: .95rem; }
 .church-card-copy { padding: clamp(.85rem, 2vw, 1.35rem); }
 .church-card-copy time { color: #654956; font-size: .85rem; }
-.church-card-copy :is(h2,h3) { margin-top: .35rem; font-size: clamp(1.1rem, 1.8vw, 1.45rem); }
+.church-card-copy :is(h2,h3) { margin-top: .35rem; font-size: clamp(1.32rem, 2.2vw, 1.75rem); }
 
 .church-form { display: grid; gap: 1rem; }
 .church-form [hidden] { display: none !important; }
@@ -344,7 +398,7 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
   min-height: 44px;
   padding: .55rem 1rem;
   border: 1px solid transparent;
-  border-radius: .4rem;
+  border-radius: .55rem;
   background: var(--church-accent);
   color: #fff;
   font: inherit;
@@ -357,10 +411,12 @@ main .church-button:focus-visible { outline-color: var(--church-accent); }
 .church-contact-list { margin: 1rem 0 0; }
 .church-contact-list dt { font-weight: 700; }
 .church-contact-list dd { margin: .25rem 0 1rem; }
-.church-accordion details { border-block-end: 1px solid var(--church-line); }
-.church-accordion summary { padding: .7rem .35rem; cursor: pointer; font-weight: 700; }
+.church-accordion { display: grid; gap: .7rem; }
+.church-accordion details { border: 1px solid var(--church-line); border-radius: .65rem; background: var(--church-paper); }
+.church-accordion details[open] { border-color: #ba9d91; background: var(--church-tint); }
+.church-accordion summary { padding: .8rem 1rem; cursor: pointer; font-weight: 700; }
 .church-accordion summary:focus-visible { outline: 2px solid var(--church-accent); outline-offset: 2px; }
-.church-accordion .church-prose { padding: .25rem .75rem 1rem; }
+.church-accordion .church-prose { padding: .25rem 1rem 1rem; }
 
 main .gallery-masonry-wrapper {
   display: grid;
@@ -399,3 +455,120 @@ main .gallery-masonry-item img {
 .church-photo-small { width: min(100%, 15rem); }
 .church-notice { padding: 1rem 1.2rem; border-inline-start: .2rem solid var(--church-accent); background: #f8edf0; }
 .church-event a span { display: inline-block; margin-top: .5rem; }
+
+.church-community-links {
+  list-style: none;
+  padding: 0;
+  margin: 1.15rem 0 0;
+  border-block-start: 1px solid var(--church-line);
+}
+.church-community-links li { border-block-end: 1px solid var(--church-line); }
+.church-community-links a,
+.church-anniversary-link > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  min-height: 44px;
+  color: var(--church-accent);
+  font-weight: 700;
+}
+.church-community-links a,
+.church-anniversary-link { text-decoration: none; }
+.church-community-links a:hover,
+.church-anniversary-link:hover > span { text-decoration: underline; text-underline-offset: .2em; }
+.church-anniversary-link > span { padding: .35rem .35rem 0; }
+.church-media { min-width: 0; }
+.church-video-poster {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid #705762;
+  border-radius: var(--church-radius);
+  background: #53313c;
+  color: white;
+  text-decoration: none;
+}
+.church-video-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 43%;
+  z-index: -2;
+}
+.church-video-poster::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #2719294f; }
+.church-video-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  padding: .5rem .95rem;
+  border-radius: .55rem;
+  background: var(--church-paper);
+  color: var(--church-ink);
+  font-weight: 700;
+}
+.church-play-icon {
+  width: 0;
+  height: 0;
+  border-block: .34rem solid transparent;
+  border-inline-start: .57rem solid var(--church-accent);
+}
+.church-video-poster:hover .church-video-caption { background: var(--church-cream); }
+.church-video-poster:focus-visible,
+.church-video-source:focus-visible { outline-color: white; }
+.church-video-source { display: inline-block; margin-top: .65rem; color: var(--church-paper); text-decoration: underline; }
+.church-about-photo { margin: 0; }
+.church-about-photo .church-photo { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 38%; }
+.church-about-photo figcaption { margin-top: .7rem; color: #654956; font-size: .87rem; }
+.church-article h1 { max-width: 25ch; text-wrap: balance; }
+.church-article .church-article-back { gap: .5rem; margin-bottom: .6rem; font-weight: 600; }
+.church-page-heading .church-article-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .6rem; }
+.church-article-meta a { min-height: 0; }
+.church-article hr { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--church-line); }
+.church-article-nav {
+  max-width: 48rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  padding-block-end: var(--church-section-space);
+}
+.church-article-nav a {
+  display: grid;
+  gap: .3rem;
+  padding: 1rem;
+  border: 1px solid var(--church-line);
+  border-radius: .6rem;
+  color: var(--church-ink);
+  text-decoration: none;
+}
+.church-article-nav a:hover { border-color: var(--church-accent); }
+.church-article-nav a span { color: var(--church-accent); font-size: .82rem; }
+.church-article-nav a strong { font-weight: 600; }
+
+.church-link-arrow {
+  display: inline-block;
+  flex: none;
+  inline-size: .45em;
+  block-size: .45em;
+  border-block-start: 1.5px solid currentColor;
+  border-inline-end: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.church-text-link .church-link-arrow { margin-inline-start: .25em; }
+.church-article-back .church-link-arrow { transform: rotate(-135deg); }
+.church-article .church-page-heading .church-shell { max-width: 48rem; }
+.church-blog-feed { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+@media (min-width: 68rem) {
+  .church-blog-feed { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .church-card-featured { grid-column: span 2; }
+  .church-card-featured a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .church-card-featured .church-card-copy { align-self: center; padding: clamp(1rem, 3vw, 2rem); }
+  .church-card-featured img.church-card-logo { width: 100%; height: 100%; aspect-ratio: auto; }
+  .church-card-featured .church-card-copy h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+}

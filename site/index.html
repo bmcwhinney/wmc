@@ -173,11 +173,15 @@
 <section class="church-hero" aria-labelledby="welcome-title">
   <div class="church-shell church-hero-layout">
     <div class="church-hero-content">
-      <h1 id="welcome-title">Welcome to Woodford Methodist Church</h1>
-      <p>Join us for Sunday worship at 10.30am on Derby Road, South Woodford.</p>
-      <a class="church-hero-link church-button" href="/contact#visit">Plan your visit</a>
+      <p class="church-location">South Woodford, London</p>
+      <h1 id="welcome-title"><span>Welcome to</span> Woodford Methodist Church</h1>
+      <p>Join us for Sunday worship at <strong>10.30am</strong> on Derby Road.</p>
+      <div class="church-hero-actions">
+        <a class="church-hero-link church-button" href="/contact#visit">Plan your visit</a>
+        <a class="church-text-link" href="/about">Get to know us</a>
+      </div>
     </div>
-    <img class="church-hero-photo" src="/assets/8420cbbca4b3378c.jpg" alt="Woodford Methodist Church viewed from Derby Road" width="999" height="773" fetchpriority="high">
+    <div class="church-hero-frame"><img class="church-hero-photo" src="/assets/8420cbbca4b3378c.jpg" alt="Woodford Methodist Church viewed from Derby Road" width="999" height="773" fetchpriority="high"></div>
   </div>
 </section>
 <section class="church-home-intro" aria-labelledby="community-title">
@@ -185,10 +189,15 @@
     <div class="church-intro">
       <h2 id="community-title">A church for all ages</h2>
       <p>We’re a historic church and a caring community, united in God’s love. We serve God and our neighbourhood, with activities for people of all ages.</p>
-      <a class="church-text-link" href="/activities">Explore our activities</a>
+      <ul class="church-community-links">
+        <li><a href="/activities">Clubs and activities <span class="church-link-arrow" aria-hidden="true"></span></a></li>
+        <li><a href="/messychurch">Messy Church <span class="church-link-arrow" aria-hidden="true"></span></a></li>
+        <li><a href="/communitylunch">Community Lunch <span class="church-link-arrow" aria-hidden="true"></span></a></li>
+      </ul>
     </div>
-    <a class="church-anniversary-link" href="/events" aria-label="Explore our 150th anniversary celebrations">
+    <a class="church-anniversary-link" href="/events">
       <img class="church-anniversary" src="/assets/8f3ed82e18ab34a3.jpeg" alt="Woodford Methodist Church celebrates 150 years, 1876 to 2026" width="2048" height="717" loading="lazy">
+      <span>Our 150th anniversary celebrations <span class="church-link-arrow" aria-hidden="true"></span></span>
     </a>
   </div>
 </section>
@@ -202,17 +211,25 @@
         <cite>Psalm 122:1</cite>
       </blockquote>
     </div>
-    <iframe class="church-video" src="https://www.youtube.com/embed/q8IlqzROqTY?feature=oembed" title="Seasonal Hymns on YouTube" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <div class="church-media">
+      <a class="church-video-poster" href="https://www.youtube.com/watch?v=q8IlqzROqTY" data-video-id="q8IlqzROqTY" data-video-title="Way Maker by Sinach">
+        <img src="/assets/606057b9edd9422c.jpg" width="2500" height="1875" alt="" loading="lazy">
+        <span class="church-video-caption"><span class="church-play-icon" aria-hidden="true"></span> Play Way Maker</span>
+      </a>
+    </div>
   </div>
 </section>
 <section class="church-home-blog" aria-labelledby="home-blog-title">
   <div class="church-shell church-section">
-    <div class="church-section-heading"><h2 id="home-blog-title">From the blog</h2><a href="/wmcblog">View all posts</a></div>
+    <div class="church-section-heading">
+      <h2 id="home-blog-title">From the blog</h2>
+      <a class="church-text-link" href="/wmcblog">View all posts <span class="church-link-arrow" aria-hidden="true"></span></a>
+    </div>
     <div class="church-card-grid">
   <article class="church-card">
     <a href="/wmcblog/forest-circuit-notices-3533"><img class="church-card-logo" src="/assets/455f4bd8f05b1237.jpg" alt="" loading="lazy" decoding="async">
       <div class="church-card-copy">
-        <time datetime="2024-05-02">02/05/2024</time>
+        <time datetime="2024-05-02">2 May 2024</time>
         <h3>Forest Circuit Notices - Upcoming Services at WMC 2026</h3>
       </div>
     </a>
@@ -220,7 +237,7 @@
   <article class="church-card">
     <a href="/wmcblog/a-methodist-way-of-life-worship-77tz7"><img src="/assets/0d27eee720dcb488.jpeg" alt="" loading="lazy" decoding="async">
       <div class="church-card-copy">
-        <time datetime="2023-10-06">06/10/2023</time>
+        <time datetime="2023-10-06">6 October 2023</time>
         <h3>A reflection on the Windrush generation and the Methodist church</h3>
       </div>
     </a>
@@ -228,7 +245,7 @@
   <article class="church-card">
     <a href="/wmcblog/new-beginings">
       <div class="church-card-copy">
-        <time datetime="2023-10-05">05/10/2023</time>
+        <time datetime="2023-10-05">5 October 2023</time>
         <h3>New Beginnings</h3>
         <p class="church-card-excerpt">A reflection on finding strength and hope in Psalm 27.</p>
       </div>
@@ -256,12 +273,17 @@
       <address>Derby Road, South Woodford, E18 2PU</address>
       <p>Sunday worship at 10.30am</p>
     </div>
-    <nav aria-label="Footer">
+    <nav aria-label="Church life">
+      <a href="/activities">Clubs and activities</a>
+      <a href="/events">Events</a>
+      <a href="/wmcblog">WMC Blog</a>
+    </nav>
+    <nav aria-label="Visitor information">
       <a href="/contact">Contact and directions</a>
       <a href="/history">Historic articles and documents</a>
       <a href="/safeguarding">Safeguarding policy</a>
     </nav>
-    <p>Original design by <a href="https://www.satsuma.studio">Satsuma</a></p>
+    <div class="church-footer-credit"><p>Original design by <a href="https://www.satsuma.studio">Satsuma</a></p></div>
   </div>
 </footer></div>
 </body>
