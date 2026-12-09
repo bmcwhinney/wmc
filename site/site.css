@@ -1,0 +1,53 @@
+/* Interaction states normally managed by the hosted site runtime. */
+.header-nav-item--folder-open .header-nav-folder-content,
+.header-nav-item--folder:focus-within .header-nav-folder-content {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.header-menu[aria-hidden="true"] { visibility: hidden; }
+.header-menu[aria-hidden="false"] { visibility: visible; opacity: 1; pointer-events: auto; }
+.header-menu[aria-hidden="false"] .header-menu-bg { opacity: 1; }
+.header-menu-nav-folder:not(.header-menu-nav-folder--active) { visibility: hidden; }
+.header-menu-nav-folder--active { visibility: visible; }
+.header-menu .header-menu-nav-item { opacity: 1; transform: none; }
+.summary-item-list-container { overflow: hidden; }
+.summary-item-list { transition: transform .35s ease; }
+.summary-carousel-pager [aria-disabled="true"] { opacity: .45; cursor: default; }
+.summary-carousel-pager [role="button"] { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .summary-item-list { transition: none; }
+}
+
+/* Preserve background media when the source's canvas renderer is absent. */
+.section-background-content .background-image-fx { visibility: visible; }
+.section-background-canvas { display: none; }
+body.sqs-seven-one {
+  font-family: var(--body-font-font-family), sans-serif;
+  font-weight: var(--body-font-font-weight, 400);
+  font-size: clamp(16px, calc(16.4px + .126vw), 19px);
+  line-height: var(--body-font-line-height, 1.6);
+}
+
+/* The homepage's source parallax image extends beyond its inset frame. */
+@media (min-width: 800px) {
+  .homepage .header-display-desktop .header-title-logo { transform: translateY(20px); }
+  .homepage main .region > .page-section:first-child .section-background {
+    top: 202px !important;
+  }
+  .homepage main .region > .page-section:first-child .background-image-fx {
+    position: absolute;
+    width: 118%;
+    height: auto;
+    left: -9%;
+    top: -7.5%;
+  }
+}
+@media (max-width: 799px) {
+  .homepage main h1 {
+    font-size: calc(16px + 9.3056vw);
+    line-height: 1;
+  }
+}
+.TextShape-node[hidden],
+.blog-item[hidden] { display: none !important; }
