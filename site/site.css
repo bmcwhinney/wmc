@@ -1,3 +1,21 @@
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* Preserve background media when the source's canvas renderer is absent. */
 .section-background-content .background-image-fx { visibility: visible; }
 .section-background-canvas { display: none; }
@@ -19,7 +37,7 @@ body.sqs-seven-one {
   --church-plum: #39262e;
   --church-tint: #f6ece7;
   --church-cream: #f7eee2;
-  --church-display: Georgia, "Times New Roman", serif;
+  --church-display: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --church-radius: 1rem;
   --church-shadow: 0 .25rem .8rem #39262e0a;
   --church-shadow-hover: 0 .5rem 1.4rem #39262e18;
@@ -162,14 +180,14 @@ main :is(a, button, input, select, textarea):focus-visible {
 .church-card h3,
 .church-utility h1 {
   font-family: var(--church-display);
-  font-weight: 400;
-  letter-spacing: -.035em;
+  font-weight: 650;
+  letter-spacing: -.04em;
 }
 .church-hero h1 {
   margin: 0;
   color: inherit;
-  font-size: clamp(2.65rem, 6.1vw, 5.7rem);
-  line-height: .98;
+  font-size: clamp(2.5rem, 5.7vw, 5.15rem);
+  line-height: 1.02;
   text-wrap: pretty;
 }
 .church-hero h1 span {
@@ -177,8 +195,8 @@ main :is(a, button, input, select, textarea):focus-visible {
   margin-block-end: .24em;
   color: var(--church-accent);
   font-size: .47em;
-  font-style: italic;
-  letter-spacing: -.015em;
+  font-weight: 500;
+  letter-spacing: -.02em;
 }
 .church-hero p { max-width: 34ch; margin: 1.2rem 0 0; color: inherit; }
 .church-hero p.church-location {
@@ -222,7 +240,7 @@ main :is(a, button, input, select, textarea):focus-visible {
   padding-block: clamp(2.25rem, 5vw, 4rem) 1.3rem;
 }
 .church-footer p { margin: 0; color: inherit; }
-.church-footer strong { font-family: var(--church-display); font-size: 1.27em; font-weight: 400; }
+.church-footer strong { font-family: var(--church-display); font-size: 1.27em; font-weight: 600; }
 .church-footer address { margin-top: .45rem; font-style: normal; }
 .church-footer nav { display: grid; align-content: start; justify-items: start; gap: .45rem; }
 .church-footer a { color: inherit; text-decoration: underline; text-decoration-color: #ad8d96; text-underline-offset: .23em; }
@@ -391,7 +409,12 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
 .church-card-excerpt { max-width: 28ch; margin: .65rem 0 0; font-size: .95rem; }
 .church-card-copy { padding: clamp(.85rem, 2vw, 1.35rem); }
 .church-card-copy time { color: #654956; font-size: .85rem; }
-.church-card-copy :is(h2,h3) { margin-top: .35rem; font-size: clamp(1.32rem, 2.2vw, 1.75rem); }
+.church-card-copy :is(h2,h3) {
+  margin-top: .35rem;
+  font-size: clamp(1.32rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
 
 .church-form { display: grid; gap: 1rem; }
 .church-form [hidden] { display: none !important; }
