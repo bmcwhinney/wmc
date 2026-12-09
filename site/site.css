@@ -250,6 +250,7 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
   background: var(--church-cream);
   color: var(--church-ink);
   border-block-end: 1px solid var(--church-line);
+  text-align: center;
 }
 .church-page-heading h1,
 .church-section h2,
@@ -261,7 +262,7 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
   text-wrap: pretty;
 }
 .church-page-heading h1 { font-size: clamp(2rem, 5vw, 4rem); }
-.church-page-heading p { max-width: 60ch; margin: .75rem 0 0; }
+.church-page-heading p { max-width: 60ch; margin: .75rem auto 0; }
 .church-page-heading a { display: inline-flex; align-items: center; min-height: 44px; }
 .church-body,
 .church-section { padding-block: clamp(1.75rem, 5vw, 4.5rem); }
@@ -526,9 +527,9 @@ main .gallery-masonry-item img {
 .church-about-photo { margin: 0; }
 .church-about-photo .church-photo { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 38%; }
 .church-about-photo figcaption { margin-top: .7rem; color: #654956; font-size: .87rem; }
-.church-article h1 { max-width: 25ch; text-wrap: balance; }
+.church-article .church-page-heading h1 { max-width: 25ch; margin-inline: auto; text-wrap: balance; }
 .church-article .church-article-back { gap: .5rem; margin-bottom: .6rem; font-weight: 600; }
-.church-page-heading .church-article-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .6rem; }
+.church-page-heading .church-article-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .35rem .6rem; }
 .church-article-meta a { min-height: 0; }
 .church-article hr { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--church-line); }
 .church-article-nav {
