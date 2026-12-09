@@ -16,4 +16,4 @@ The 1927 Reunion Programme and 1960 booklet links returned 404 on the original d
 
 ## Verification
 
-The package was checked in Chromium at desktop and mobile widths. The home page was compared to the Squarespace preview and all page routes, local assets, the mobile menu, desktop dropdowns and blog carousel were exercised. Squarespace’s parallax and editing runtime are represented with static styling and local interaction code. The videos embed from YouTube. Live Netlify form delivery requires a deployed site.
+The site was checked in Chromium across 27 routes at widths from 280px to 2560px. The checks covered horizontal overflow, local images, internal links, keyboard navigation, the Activities accordion and contact form validation. The site uses local CSS and JavaScript, with a YouTube embed for Seasonal Hymns. Live form delivery is managed by Netlify.

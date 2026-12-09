@@ -57,38 +57,6 @@ if (churchHeader) {
   });
 }
 
-for (const carousel of document.querySelectorAll('.summary-carousel-pager')) {
-  const track = carousel.closest('.summary-item-list-container').querySelector('.summary-item-list');
-  const previous = carousel.querySelector('.previous');
-  const next = carousel.querySelector('.next');
-  if (!track || !previous || !next) continue;
-  const cards = [...track.querySelectorAll('.summary-item')];
-  let position = 0;
-  function update() {
-    const step = cards[1]?.offsetLeft - cards[0]?.offsetLeft || 0;
-    const visible = Math.max(1, Math.round(track.clientWidth / (step || track.clientWidth)));
-    const end = Math.max(0, cards.length - visible);
-    position = Math.min(end, Math.max(0, position));
-    track.style.transform = `translateX(-${position * step}px)`;
-    previous.classList.toggle('sqs-disabled', position === 0);
-    next.classList.toggle('sqs-disabled', position === end);
-    previous.setAttribute('aria-disabled', String(position === 0));
-    next.setAttribute('aria-disabled', String(position === end));
-  }
-  for (const [control, direction] of [[previous, -1], [next, 1]]) {
-    control.addEventListener('click', event => {
-      event.preventDefault();
-      position += direction;
-      update();
-    });
-    control.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') control.click();
-    });
-  }
-  new ResizeObserver(update).observe(track);
-  update();
-}
-
 const blogAuthor = new URLSearchParams(window.location.search).get('author');
 if (blogAuthor) {
   for (const post of document.querySelectorAll('[data-blog-author]')) {
