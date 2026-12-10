@@ -14,6 +14,7 @@ if (churchHeader) {
 
   function setMenu(open) {
     toggle.setAttribute('aria-expanded', String(open));
+    churchHeader.classList.toggle('church-menu-open', compact.matches && open);
     navigation.hidden = compact.matches && !open;
     if (!open) closeGroups();
   }
@@ -28,7 +29,8 @@ if (churchHeader) {
   }
 
   syncViewport();
-  compact.addEventListener('change', syncViewport);
+  if (compact.addEventListener) compact.addEventListener('change', syncViewport);
+  else compact.addListener(syncViewport);
   toggle.addEventListener('click', () => setMenu(navigation.hidden));
 
   navigation.addEventListener('click', event => {
@@ -41,7 +43,7 @@ if (churchHeader) {
   });
 
   churchHeader.addEventListener('focusout', event => {
-    if (!churchHeader.contains(event.relatedTarget)) setMenu(false);
+    if (event.relatedTarget && !churchHeader.contains(event.relatedTarget)) setMenu(false);
   });
 
   churchHeader.addEventListener('keydown', event => {

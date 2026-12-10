@@ -134,11 +134,35 @@ main :is(a, button, input, select, textarea):focus-visible {
   border-block: 2px solid currentColor;
 }
 @media (max-width: 1080px) {
-  .church-header-inner { flex-wrap: wrap; min-height: 0; padding-block: .45rem; gap: .25rem; }
-  .church-brand img { width: 4.8rem; }
+  .church-header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 0;
+    box-sizing: border-box;
+    padding-block: .45rem;
+    gap: .25rem .5rem;
+  }
+  .church-brand { justify-self: start; max-width: 100%; }
+  .church-brand img { width: 4.8rem; max-width: 100%; }
   .church-menu-toggle { display: flex; }
-  .church-navigation { flex-basis: 100%; padding: .35rem 0 .55rem; border-top: 1px solid var(--church-line); }
+  .church-navigation {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: .35rem 0 .55rem;
+    border-top: 1px solid var(--church-line);
+  }
   .church-nav-list { display: block; }
+  .church-menu-toggle[hidden] + .church-navigation .church-nav-list { display: flex; flex-wrap: wrap; }
+  .church-menu-open .church-header-inner {
+    grid-template-rows: auto minmax(0, 1fr);
+    max-height: calc(100vh - 1px);
+    max-height: calc(100dvh - 1px);
+  }
+  .church-menu-open .church-navigation {
+    align-self: stretch;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
   .church-nav-list summary { justify-content: space-between; }
   .church-nav-list .church-subnav {
     position: static;
@@ -488,6 +512,7 @@ main .church-button:focus-visible { outline-color: var(--church-accent); }
   inset: 0;
   width: min(calc(100% - 1.5rem), 43rem);
   max-height: calc(100% - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
   margin: auto;
   overflow: auto;
   overscroll-behavior: contain;
