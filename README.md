@@ -12,7 +12,7 @@ For a local preview, run `python3 -m http.server --directory site 8000` from the
 
 ## Archive documents
 
-The 1927 Reunion Programme and 1960 booklet are marked as unavailable on the History page. Their original URLs show an archive notice. To restore the downloads, add the original PDF files at `site/s/1927-reunion-programme.pdf` and `site/s/church-hall-booklet-1960-1.pdf`, link them from `site/history/index.html`, and redeploy.
+The History page links to the original 1927 Reunion Programme and 1960 Church Hall Booklet scans. Both PDFs are served from `site/s/` at their legacy download URLs.
 
 ## Verification
 
