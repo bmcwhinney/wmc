@@ -139,12 +139,13 @@ for (const poster of document.querySelectorAll('.church-video-poster[data-video-
   poster.addEventListener('click', playVideo);
 }
 
-const homeSections = document.querySelectorAll(
+const animatedSections = document.querySelectorAll(
   '.church-home-intro .church-split > *, .church-home-worship .church-split > *, ' +
-  '.church-home-blog .church-section-heading, .church-home-blog .church-card, .church-newsletter'
+  'main .church-section-heading, .church-card, .church-newsletter, ' +
+  '.church-body > .church-photo, .church-room, .church-accordion > details, .church-footer nav'
 );
 
-if (homeSections.length && 'IntersectionObserver' in window &&
+if (animatedSections.length && 'IntersectionObserver' in window &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const sectionObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -152,9 +153,9 @@ if (homeSections.length && 'IntersectionObserver' in window &&
       entry.target.classList.add('church-in-view');
       sectionObserver.unobserve(entry.target);
     }
-  }, { threshold: .12 });
+  }, { rootMargin: '0px 0px -24px 0px' });
 
-  for (const section of homeSections) {
+  for (const section of animatedSections) {
     if (section.getBoundingClientRect().top >= window.innerHeight) sectionObserver.observe(section);
   }
 }
