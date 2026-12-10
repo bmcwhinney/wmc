@@ -57,6 +57,21 @@ if (churchHeader) {
   });
 }
 
+const prayerDialog = document.querySelector('#prayer-request-dialog');
+if (typeof prayerDialog?.showModal === 'function') {
+  const openPrayerForm = document.querySelector('#open-prayer-request');
+  const closePrayerForm = prayerDialog.querySelector('.church-prayer-close');
+
+  prayerDialog.removeAttribute('open');
+  prayerDialog.classList.add('church-prayer-modal');
+  openPrayerForm.hidden = false;
+  closePrayerForm.hidden = false;
+
+  openPrayerForm.addEventListener('click', () => prayerDialog.showModal());
+  closePrayerForm.addEventListener('click', () => prayerDialog.close());
+  prayerDialog.addEventListener('close', () => openPrayerForm.focus());
+}
+
 const blogAuthor = new URLSearchParams(window.location.search).get('author');
 if (blogAuthor) {
   for (const post of document.querySelectorAll('[data-blog-author]')) {
