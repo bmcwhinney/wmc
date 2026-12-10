@@ -169,11 +169,42 @@
 <section class="church-page-heading">
   <div class="church-shell"><h1>Prayer Requests</h1></div>
 </section>
-<div class="church-shell church-body church-reading">
+<div class="church-shell church-body">
+  <div class="church-split church-prayer-intro">
+    <div class="church-intro">
+      <p>We believe in the power of prayer. Tell us what you’d like us to pray for.</p>
+      <button class="church-button" id="open-prayer-request" type="button" aria-haspopup="dialog" aria-controls="prayer-request-dialog" hidden>Send a prayer request</button>
+    </div>
+    <img class="church-photo" src="/assets/be627e46dd87357e.jpg" alt="" width="1407" height="1876" decoding="async">
+  </div>
 
-<div class="church-prose"><p>We believe in the power of prayer. To share a prayer request, use our <a href="/contact#contact-form">contact form</a>.</p></div>
-<img class="church-photo church-photo-small" src="/assets/be627e46dd87357e.jpg" alt="" width="1407" height="1876" loading="lazy" decoding="async">
-
+  <dialog class="church-prayer-dialog" id="prayer-request-dialog" aria-labelledby="prayer-request-title" open>
+    <header class="church-prayer-dialog-header">
+      <h2 id="prayer-request-title">Prayer Requests</h2>
+      <button class="church-prayer-close" type="button" aria-label="Close prayer request form" autofocus hidden>×</button>
+    </header>
+    <form class="church-form" name="prayer-requests" method="POST" action="/prayerrequests/thanks/" data-netlify="true" netlify-honeypot="prayer-request-trap">
+      <input type="hidden" name="form-name" value="prayer-requests">
+      <p hidden><label>Leave this field empty <input name="prayer-request-trap" tabindex="-1" autocomplete="off"></label></p>
+      <div class="church-prayer-field">
+        <label for="prayer-name">Name <span>(optional)</span></label>
+        <input id="prayer-name" name="name" autocomplete="name">
+      </div>
+      <div class="church-prayer-field">
+        <label for="prayer-request">Request <span>(required)</span></label>
+        <p id="prayer-request-hint">Briefly tell us what to pray for.</p>
+        <textarea id="prayer-request" name="request" rows="4" aria-describedby="prayer-request-hint" required></textarea>
+      </div>
+      <fieldset class="church-prayer-privacy">
+        <legend>Do you want this request kept private? <span>(required)</span></legend>
+        <div class="church-prayer-choices">
+          <label><input type="radio" name="privacy" value="Keep this private" required> Keep this private</label>
+          <label><input type="radio" name="privacy" value="Let others pray for me"> Let others pray for me</label>
+        </div>
+      </fieldset>
+      <button class="church-button" type="submit">Submit</button>
+    </form>
+  </dialog>
 </div>
 </main>
 <footer class="church-footer">

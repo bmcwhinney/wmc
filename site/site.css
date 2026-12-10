@@ -458,6 +458,95 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
 }
 .church-button:hover { background: #661a32; }
 main .church-button:focus-visible { outline-color: var(--church-accent); }
+
+.church-prayer-intro .church-photo {
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  border-radius: var(--church-radius);
+}
+@media (min-width: 54rem) {
+  .church-prayer-intro .church-photo { order: -1; }
+}
+.church-prayer-dialog {
+  position: static;
+  box-sizing: border-box;
+  width: min(100%, 43rem);
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2.75rem);
+  border: 1px solid var(--church-line);
+  border-radius: var(--church-radius);
+  background: var(--church-tint);
+  color: var(--church-ink);
+  box-shadow: var(--church-shadow-hover);
+}
+.church-prayer-dialog[open] { display: block; }
+.church-prayer-modal {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 1.5rem), 43rem);
+  max-height: calc(100% - 1.5rem);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.church-prayer-modal::backdrop { background: #28201ca6; }
+body:has(.church-prayer-modal:modal) { overflow: hidden; }
+.church-prayer-dialog-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-block-end: clamp(1rem, 3vw, 1.65rem);
+}
+.church-prayer-dialog-header h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); }
+.church-prayer-close:not([hidden]) {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--church-line);
+  border-radius: 50%;
+  background: var(--church-paper);
+  color: var(--church-ink);
+  font: 1.65rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.church-prayer-close:hover { color: var(--church-accent); border-color: var(--church-accent); }
+.church-prayer-field { display: grid; gap: .3rem; }
+.church-prayer-field label { display: block; }
+.church-prayer-field p { margin: 0; font-size: .95rem; }
+.church-prayer-field span,
+.church-prayer-privacy legend span { font-size: .88rem; font-weight: 400; }
+.church-prayer-privacy { min-width: 0; margin: 0; padding: 0; border: 0; }
+.church-prayer-privacy legend { padding: 0; font-weight: 600; }
+.church-prayer-choices { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .5rem; }
+.church-prayer-choices label {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: .35rem .7rem;
+  border: 1px solid #897681;
+  border-radius: .55rem;
+  background: var(--church-paper);
+  font-size: .95rem;
+  cursor: pointer;
+}
+.church-prayer-choices label:has(:checked) { border-color: var(--church-accent); color: var(--church-accent); }
+.church-form .church-prayer-choices input[type="radio"] {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--church-accent);
+}
+
 .church-contact-grid { column-gap: clamp(1.5rem, 6vw, 5rem); }
 .church-contact-details {
   align-self: start;
