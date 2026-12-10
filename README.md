@@ -12,7 +12,7 @@ For a local preview, run `python3 -m http.server --directory site 8000` from the
 
 ## Archive documents
 
-The 1927 Reunion Programme and 1960 booklet links returned 404 on the original domain and in the copy. Their URLs are reserved and show an archive notice. To restore them, add the original PDF files at `site/s/1927-reunion-programme.pdf` and `site/s/church-hall-booklet-1960-1.pdf` and redeploy.
+The 1927 Reunion Programme and 1960 booklet are marked as unavailable on the History page. Their original URLs show an archive notice. To restore the downloads, add the original PDF files at `site/s/1927-reunion-programme.pdf` and `site/s/church-hall-booklet-1960-1.pdf`, link them from `site/history/index.html`, and redeploy.
 
 ## Verification
 
