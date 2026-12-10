@@ -3,8 +3,13 @@ const churchHeader = document.querySelector('.church-header');
 if (churchHeader) {
   const navigation = churchHeader.querySelector('.church-navigation');
   const toggle = churchHeader.querySelector('.church-menu-toggle');
+  const menuLabel = toggle.lastChild;
   const groups = [...navigation.querySelectorAll('details')];
   const compact = window.matchMedia('(max-width: 1080px)');
+  const backdrop = document.createElement('div');
+  backdrop.className = 'church-menu-backdrop';
+  backdrop.setAttribute('aria-hidden', 'true');
+  churchHeader.prepend(backdrop);
 
   function closeGroups(except) {
     for (const group of groups) {
@@ -13,9 +18,11 @@ if (churchHeader) {
   }
 
   function setMenu(open) {
-    toggle.setAttribute('aria-expanded', String(open));
-    churchHeader.classList.toggle('church-menu-open', compact.matches && open);
-    navigation.hidden = compact.matches && !open;
+    const expanded = compact.matches && open;
+    toggle.setAttribute('aria-expanded', String(expanded));
+    menuLabel.nodeValue = expanded ? ' Close' : ' Menu';
+    churchHeader.classList.toggle('church-menu-open', expanded);
+    navigation.hidden = compact.matches && !expanded;
     if (!open) closeGroups();
   }
 
@@ -32,8 +39,13 @@ if (churchHeader) {
   if (compact.addEventListener) compact.addEventListener('change', syncViewport);
   else compact.addListener(syncViewport);
   toggle.addEventListener('click', () => setMenu(navigation.hidden));
+  backdrop.addEventListener('click', () => {
+    setMenu(false);
+    toggle.focus();
+  });
 
   navigation.addEventListener('click', event => {
+    if (compact.matches && event.target.closest('a')) setMenu(false);
     const summary = event.target.closest('summary');
     if (summary && !summary.parentElement.open) closeGroups(summary.parentElement);
   });
@@ -48,13 +60,15 @@ if (churchHeader) {
 
   churchHeader.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
+    if (compact.matches && !navigation.hidden) {
+      setMenu(false);
+      toggle.focus();
+      return;
+    }
     const openGroup = groups.find(group => group.open);
     if (openGroup) {
       openGroup.open = false;
       openGroup.querySelector('summary').focus();
-    } else if (compact.matches && !navigation.hidden) {
-      setMenu(false);
-      toggle.focus();
     }
   });
 }
