@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://woodfordmethodistchurch.org.uk/sitemap.xml
