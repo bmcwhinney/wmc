@@ -192,7 +192,7 @@
       </div>
       <div class="church-prayer-field">
         <label for="prayer-request">Request <span>(required)</span></label>
-        <p id="prayer-request-hint">Briefly tell us what to pray for.</p>
+        <p id="prayer-request-hint">Briefly tell us what to pray for. Please get permission before including someone else’s personal details.</p>
         <textarea id="prayer-request" name="request" rows="4" aria-describedby="prayer-request-hint" required></textarea>
       </div>
       <fieldset class="church-prayer-privacy">
@@ -202,6 +202,7 @@
           <label><input type="radio" name="privacy" value="Let others pray for me"> Let others pray for me</label>
         </div>
       </fieldset>
+      <p class="church-form-note">Read how we handle requests in our <a href="/privacy/#prayer-request-data">privacy notice</a>.</p>
       <button class="church-button" type="submit">Submit</button>
     </form>
   </dialog>
@@ -210,7 +211,9 @@
 <footer class="church-footer">
   <div class="church-footer-inner">
     <div>
-      <p><strong>Woodford Methodist Church</strong></p>
+      <a class="church-footer-logo" href="/" aria-label="Woodford Methodist Church home">
+        <img src="/assets/d9b6b93cee9cdf2c.png" width="100" height="100" alt="" loading="lazy" decoding="async">
+      </a>
       <address>Derby Road, South Woodford, E18 2PU</address>
       <p>Sunday worship at 10.30am</p>
     </div>
@@ -223,6 +226,7 @@
       <a href="/contact">Contact and directions</a>
       <a href="/history">Historic articles and documents</a>
       <a href="/safeguarding">Safeguarding policy</a>
+      <a href="/privacy/">Privacy notice</a>
     </nav>
     <div class="church-footer-credit"><p>Design by <a href="https://www.satsuma.studio">Satsuma</a></p></div>
   </div>
