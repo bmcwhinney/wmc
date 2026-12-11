@@ -88,13 +88,6 @@ if (typeof prayerDialog?.showModal === 'function') {
   prayerDialog.addEventListener('close', () => openPrayerForm.focus());
 }
 
-const blogAuthor = new URLSearchParams(window.location.search).get('author');
-if (blogAuthor) {
-  for (const post of document.querySelectorAll('[data-blog-author]')) {
-    post.hidden = post.dataset.blogAuthor !== blogAuthor;
-  }
-}
-
 for (const highlight of document.querySelectorAll('.sqsrte-text-highlight[data-text-attribute-id]')) {
   const id = CSS.escape(highlight.dataset.textAttributeId);
   const shapes = [...document.querySelectorAll(`.TextShape-node[data-shape="underlineCurve"][data-text-attribute-id="${id}"]`)];
