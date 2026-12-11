@@ -148,18 +148,6 @@ for (const poster of document.querySelectorAll('.church-video-poster[data-video-
   poster.addEventListener('click', playVideo);
 }
 
-const vimeoFilm = document.querySelector('[data-vimeo-replay]');
-
-if (vimeoFilm) {
-  const playerScript = document.createElement('script');
-  playerScript.src = 'https://player.vimeo.com/api/player.js';
-  playerScript.addEventListener('load', () => {
-    const player = new window.Vimeo.Player(vimeoFilm);
-    player.on('ended', () => player.unload());
-  }, { once: true });
-  document.head.append(playerScript);
-}
-
 const animatedSections = document.querySelectorAll(
   '.church-home-intro .church-split > *, .church-home-worship .church-split > *, ' +
   '#christmas-film > *, main .church-section-heading, .church-card, .church-newsletter, ' +
