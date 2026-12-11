@@ -127,25 +127,31 @@ for (const highlight of document.querySelectorAll('.sqsrte-text-highlight[data-t
   document.fonts.ready.then(syncUnderline);
 }
 
-for (const poster of document.querySelectorAll('.church-video-poster[data-video-id]')) {
-  function playVideo(event) {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
+for (const media of document.querySelectorAll('.church-media[data-video-src]')) {
+  const poster = media.querySelector('.church-video-poster');
+  const close = media.querySelector('.church-video-close');
+  poster.hidden = false;
 
+  poster.addEventListener('click', () => {
     const player = document.createElement('iframe');
     player.className = 'church-video';
-    player.title = poster.dataset.videoTitle;
-    player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(poster.dataset.videoId)}?autoplay=1`;
+    player.title = media.dataset.videoTitle;
+    player.src = media.dataset.videoSrc;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
     player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     player.allowFullscreen = true;
     poster.before(player);
-    poster.className = 'church-video-source';
-    poster.textContent = 'Watch on YouTube';
-    poster.removeEventListener('click', playVideo);
+    poster.hidden = true;
+    close.hidden = false;
     player.focus();
-  }
+  });
 
-  poster.addEventListener('click', playVideo);
+  close.addEventListener('click', () => {
+    media.querySelector('iframe').remove();
+    close.hidden = true;
+    poster.hidden = false;
+    poster.focus();
+  });
 }
 
 const animatedSections = document.querySelectorAll(

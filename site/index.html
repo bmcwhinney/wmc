@@ -213,11 +213,13 @@
         <cite>Psalm 122:1</cite>
       </blockquote>
     </div>
-    <div class="church-media">
-      <a class="church-video-poster" href="https://www.youtube.com/watch?v=q8IlqzROqTY" data-video-id="q8IlqzROqTY" data-video-title="Way Maker by Sinach">
+    <div class="church-media" data-video-src="https://www.youtube-nocookie.com/embed/q8IlqzROqTY?autoplay=1" data-video-title="Way Maker by Sinach">
+      <button class="church-video-poster" type="button" aria-describedby="hymn-video-privacy" hidden>
         <img src="/assets/606057b9edd9422c.jpg" width="2500" height="1875" alt="" loading="lazy">
         <span class="church-video-caption"><span class="church-play-icon" aria-hidden="true"></span> Play Way Maker</span>
-      </a>
+      </button>
+      <button class="church-video-close" type="button" hidden>Close video</button>
+      <p class="church-video-note" id="hymn-video-privacy">Playing this video allows YouTube to use cookies. <a href="/privacy/#video-privacy">Video privacy</a></p>
     </div>
   </div>
 </section>
@@ -226,12 +228,12 @@
     <h2 id="christmas-film-title">Living a Methodist way of life at Christmas</h2>
     <p>Three Methodists share how the Christmas story shapes their lives and the ways they serve others.</p>
   </div>
-  <div class="church-media">
-    <iframe class="church-video"
-      src="https://www.youtube.com/embed/81BlC8tU1Nw?start=110&amp;rel=0"
-      title="Living a Methodist way of life at Christmas"
-      width="640" height="360" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-      allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <div class="church-media" data-video-src="https://www.youtube.com/embed/81BlC8tU1Nw?start=110&amp;rel=0&amp;autoplay=1" data-video-title="Living a Methodist way of life at Christmas">
+    <button class="church-video-poster" type="button" aria-describedby="christmas-video-privacy" hidden>
+      <span class="church-video-caption"><span class="church-play-icon" aria-hidden="true"></span> Play film</span>
+    </button>
+    <button class="church-video-close" type="button" hidden>Close video</button>
+    <p class="church-video-note" id="christmas-video-privacy">Playing this video allows YouTube to use cookies. <a href="/privacy/#video-privacy">Video privacy</a></p>
   </div>
 </section>
 <section class="church-home-blog" aria-labelledby="home-blog-title">
@@ -272,7 +274,7 @@
 </section>
 <section class="church-shell church-section" aria-labelledby="newsletter-title">
   <div class="church-newsletter">
-    <div><h2 id="newsletter-title">Subscribe to our newsletter</h2><p>Get the latest church news and updates by email.</p></div>
+    <div><h2 id="newsletter-title">Subscribe to our newsletter</h2><p>Get the latest church news and updates by email. <a class="church-text-link" href="/privacy/#newsletter-data">Newsletter privacy</a></p></div>
   <form class="church-form" id="newsletter-form" name="newsletter" method="POST" action="/newsletter-thanks/" data-netlify="true" netlify-honeypot="newsletter-trap">
   <input type="hidden" name="form-name" value="newsletter">
   <p hidden><label>Leave this field empty <input name="newsletter-trap" tabindex="-1" autocomplete="off"></label></p>
@@ -285,7 +287,9 @@
 <footer class="church-footer">
   <div class="church-footer-inner">
     <div>
-      <p><strong>Woodford Methodist Church</strong></p>
+      <a class="church-footer-logo" href="/" aria-label="Woodford Methodist Church home">
+        <img src="/assets/d9b6b93cee9cdf2c.png" width="100" height="100" alt="" loading="lazy" decoding="async">
+      </a>
       <address>Derby Road, South Woodford, E18 2PU</address>
       <p>Sunday worship at 10.30am</p>
     </div>
@@ -298,6 +302,7 @@
       <a href="/contact">Contact and directions</a>
       <a href="/history">Historic articles and documents</a>
       <a href="/safeguarding">Safeguarding policy</a>
+      <a href="/privacy/">Privacy notice</a>
     </nav>
     <div class="church-footer-credit"><p>Design by <a href="https://www.satsuma.studio">Satsuma</a></p></div>
   </div>

@@ -330,7 +330,8 @@ main :is(a, button, input, select, textarea):focus-visible {
   padding-block: clamp(2.25rem, 5vw, 4rem) 1.3rem;
 }
 .church-footer p { margin: 0; color: inherit; }
-.church-footer strong { font-family: var(--church-display); font-size: 1.27em; font-weight: 600; }
+.church-footer-logo { display: inline-block; }
+.church-footer-logo img { display: block; width: clamp(5rem, 9vw, 6.5rem); height: auto; filter: brightness(0) invert(1); }
 .church-footer address { margin-top: .45rem; font-style: normal; }
 .church-footer nav { display: grid; align-content: start; justify-items: start; gap: .45rem; }
 .church-footer a { color: inherit; text-decoration: underline; text-decoration-color: #ad8d96; text-underline-offset: .23em; }
@@ -396,6 +397,7 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
 .church-section h2 { font-size: clamp(2rem, 4.2vw, 3.6rem); }
 .church-body { display: grid; gap: clamp(1rem, 3vw, 2rem); }
 .church-reading { max-width: 48rem; }
+.church-privacy-page { margin: 0; font: 1.0625rem/1.6 var(--church-display); color: var(--church-ink); background: var(--church-paper); }
 .church-prose :is(h2,h3,h4) { margin-block: 1.4em .55em; }
 .church-prose > :first-child,
 .church-body > p { margin-top: 0; }
@@ -517,6 +519,7 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
 }
 
 .church-form { display: grid; gap: 1rem; }
+.church-form-note { margin: 0; font-size: .9em; }
 .church-form [hidden] { display: none !important; }
 .church-form-names { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 10rem),1fr)); gap: 1rem; }
 .church-form label { display: grid; gap: .3rem; min-width: 0; font-weight: 600; }
@@ -748,18 +751,21 @@ main .gallery-masonry-item img {
 .church-anniversary-link:is(:hover, :focus-visible) > span { text-decoration: underline; text-underline-offset: .2em; }
 .church-anniversary-link > span { padding: .35rem .35rem 0; }
 .church-media { min-width: 0; }
+.church-media [hidden] { display: none; }
 .church-video-poster {
   position: relative;
   isolation: isolate;
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 10;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid #705762;
   border-radius: var(--church-radius);
   background: #53313c;
   color: white;
-  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
 }
 .church-video-poster img {
   position: absolute;
@@ -789,9 +795,20 @@ main .gallery-masonry-item img {
   border-inline-start: .57rem solid var(--church-accent);
 }
 .church-video-poster:hover .church-video-caption { background: var(--church-cream); }
-.church-video-poster:focus-visible,
-.church-video-source:focus-visible { outline-color: white; }
-.church-video-source { display: inline-block; margin-top: .65rem; color: var(--church-paper); text-decoration: underline; }
+.church-video-close {
+  min-height: 44px;
+  margin-top: .35rem;
+  padding-inline: .45rem;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.church-media .church-video-note { margin: .6rem 0 0; font-size: .9rem; }
+.church-media .church-video-note a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
 .church-about-photo { margin: 0; }
 .church-about-photo .church-photo { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 38%; }
 .church-about-photo figcaption { margin-top: .7rem; color: #654956; font-size: .87rem; }
