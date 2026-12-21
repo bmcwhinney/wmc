@@ -279,7 +279,7 @@ main :is(a, button, input, select, textarea):focus-visible {
   width: fit-content;
   margin-block-end: .4em;
   padding: .14em .4em .19em;
-  border-radius: .6em .48em .55em .47em;
+  border-radius: 28% 39% 27% 34% / 55% 42% 58% 45%;
   background: #f3dcba;
   color: var(--church-accent);
   font-size: .47em;
@@ -291,20 +291,33 @@ main :is(a, button, input, select, textarea):focus-visible {
 .church-hero p.church-location {
   margin: 0 0 1.15rem;
   color: #67474b;
-  font-weight: 700;
-  font-size: .77rem;
-  letter-spacing: .11em;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-size: .92rem;
+  letter-spacing: .01em;
+  text-transform: none;
 }
 .church-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.2rem; margin-top: 1.4rem; }
 .church-hero-link { display: inline-flex; align-items: center; text-decoration: none; }
 .church-hero-frame {
+  position: relative;
   --church-arch: 49% 49% .8rem .8rem / 30% 30% .8rem .8rem;
   padding: .45rem;
   border-radius: var(--church-arch);
   border: 1px solid #cbb4a6;
   background: var(--church-paper);
   box-shadow: var(--church-shadow);
+}
+/* Three brush marks in the open space above the arch. */
+.church-hero-frame::after {
+  content: "";
+  position: absolute;
+  top: 1%;
+  right: 2%;
+  width: 12%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: var(--church-gold);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 28Q4 25 10 5Q13 0 15 6Q11 28 6 28M21 37Q19 34 40 13Q46 10 44 17Q25 38 21 37M32 52Q33 48 58 44Q63 46 59 49Q35 55 32 52'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .church-hero-image { overflow: hidden; border-radius: inherit; }
 .church-hero-photo {
@@ -382,10 +395,11 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
 .church-page-heading h1::after {
   content: "";
   display: block;
-  inline-size: clamp(2.6rem, 6vw, 3.6rem);
+  inline-size: clamp(3.5rem, 8vw, 5rem);
   block-size: .34rem;
   margin: .32em auto 0;
-  border-radius: 55% 35% 50% 35%;
+  border-radius: 65% 50% 0 0 / 100% 100% 0 0;
+  clip-path: polygon(0 100%, 0 0, 100% 0, 100% 100%, 74% 74%, 55% 68%, 30% 74%);
   background: var(--church-gold);
   rotate: -4deg;
 }
