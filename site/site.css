@@ -263,7 +263,7 @@ main :is(a, button, input, select, textarea):focus-visible {
   padding-block: clamp(2rem, 5vw, 4.85rem);
 }
 /* One serif for page titles, sections and linked story titles.
-   Keep the handwriting for the greeting, captions and small accents. */
+   Hand lettering highlights short page titles, the greeting and selected labels. */
 main :is(h1,h2,h3,h4,h5,h6),
 main .sqs-html-content :is(h2,h3,h4),
 #gridThumbs .portfolio-title,
@@ -450,8 +450,7 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
 }
 main > .church-page-heading h1,
 .church-utility h1 {
-  font-size: clamp(2.05rem, 5.55vw, 4.65rem);
-  line-height: 1.08;
+  font: 700 clamp(2.7rem, 6.2vw, 5rem)/1.07 var(--church-hand);
   color: var(--church-accent);
   letter-spacing: -.025em;
 }
@@ -849,7 +848,7 @@ main .gallery-masonry-item img {
   border-radius: var(--church-frame);
 }
 .church-utility main::before { width: clamp(2.5rem, 10vw, 5rem); left: -.4rem; bottom: -.3rem; }
-.church-utility h1 { font-size: clamp(1.95rem, 5vw, 3.5rem); text-wrap: balance; overflow-wrap: anywhere; }
+.church-utility h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); text-wrap: balance; overflow-wrap: anywhere; }
 .church-utility a { color: var(--church-accent); overflow-wrap: anywhere; }
 
 .church-photo-small { width: min(100%, 15rem); }
@@ -1029,8 +1028,7 @@ main .gallery-masonry-item img {
 .church-accordion summary { padding: 1rem 1.2rem; }
 .church-accordion .church-prose { padding-inline: 1.2rem; }
 .church-contact-details h2, .church-room h2, .church-event h2 {
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
-  line-height: 1.15;
+  font: 700 clamp(2rem, 3.3vw, 2.65rem)/1.1 var(--church-hand);
   color: var(--church-accent);
   letter-spacing: -.015em;
 }
@@ -1044,8 +1042,7 @@ main .gallery-masonry-item img {
 
 /* Legacy venue and gallery layouts use their own headings and pagination. */
 #gridThumbs .portfolio-title, #itemPagination .item-pagination-title {
-  font-size: clamp(1.45rem, 3vw, 2.25rem);
-  line-height: 1.15;
+  font: 700 clamp(1.65rem, 3.2vw, 2.55rem)/1.15 var(--church-hand);
   letter-spacing: -.015em;
 }
 #gridThumbs .grid-image, main .gallery-masonry-item img { border-radius: var(--church-frame); }
@@ -1057,8 +1054,7 @@ main .gallery-masonry-item img {
 }
 #page:has(#gridThumbs) .sqs-html-content h2 {
   text-align: center;
-  font-size: clamp(2.05rem, 5.55vw, 4.65rem);
-  line-height: 1.08;
+  font: 700 clamp(2.7rem, 6.2vw, 5rem)/1.07 var(--church-hand);
   letter-spacing: -.025em;
 }
 #page:has(#gridThumbs) .sqs-html-content h2 span { color: var(--church-accent); }
