@@ -275,17 +275,42 @@ main :is(a, button, input, select, textarea):focus-visible {
   text-wrap: pretty;
 }
 .church-hero h1 span {
+  position: relative;
   display: block;
   width: fit-content;
-  margin-block-end: .4em;
-  padding: .14em .4em .19em;
-  border-radius: 28% 39% 27% 34% / 55% 42% 58% 45%;
-  background: #f3dcba;
-  color: var(--church-accent);
-  font-size: .47em;
-  font-weight: 600;
+  margin: 0 0 .48em;
+  font: 700 max(2.15rem, .68em)/1 "Caveat Welcome", cursive;
   letter-spacing: -.02em;
-  rotate: -2deg;
+  color: var(--church-accent);
+  rotate: -4deg;
+}
+.church-hero h1 span::after {
+  content: "";
+  position: absolute;
+  inset: 98% -3% auto 1%;
+  height: .2em;
+  background: var(--church-gold);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12'%3E%3Cpath d='M2 8Q77 -6 195 6Q201 9 194 9Q94 2 4 12Q0 12 2 8'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  transform-origin: left;
+}
+.church-hero .church-notice {
+  border: 0;
+  border-radius: 1.35rem .75rem 1.4rem .85rem;
+  padding: .85rem 1.1rem;
+  background: var(--church-paper);
+  font-size: .96em;
+  line-height: 1.55;
+}
+.church-hero .church-notice a { display: inline-block; max-width: 100%; }
+.church-hero .church-hero-link { border-radius: 2rem; padding-inline: 1.4rem; }
+.church-hero .church-hero-link::after {
+  content: "";
+  width: .42em;
+  height: .42em;
+  margin-left: .75em;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
 }
 .church-hero p { max-width: 34ch; margin: 1.2rem 0 0; color: inherit; }
 .church-hero p.church-location {
@@ -300,7 +325,7 @@ main :is(a, button, input, select, textarea):focus-visible {
 .church-hero-link { display: inline-flex; align-items: center; text-decoration: none; }
 .church-hero-frame {
   position: relative;
-  --church-arch: 49% 49% .8rem .8rem / 30% 30% .8rem .8rem;
+  --church-arch: 48% 52% 9% 12% / 35% 39% 9% 10%;
   padding: .45rem;
   border-radius: var(--church-arch);
   border: 1px solid #cbb4a6;
@@ -318,6 +343,18 @@ main :is(a, button, input, select, textarea):focus-visible {
   pointer-events: none;
   background: var(--church-gold);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 28Q4 25 10 5Q13 0 15 6Q11 28 6 28M21 37Q19 34 40 13Q46 10 44 17Q25 38 21 37M32 52Q33 48 58 44Q63 46 59 49Q35 55 32 52'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* A sprig along the outside of the church photograph. */
+.church-hero-frame::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 26%;
+  aspect-ratio: 1;
+  left: -4%;
+  bottom: -5%;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cdefs%3E%3Cg id='sprig'%3E%3Cpath d='M112 124Q29 114 19 27M49 95Q36 64 53 39M75 111Q81 91 103 85' fill='none' stroke='%23892a42' stroke-width='3' stroke-linecap='round'/%3E%3Cpath fill='%23e3b16f' d='M22 43Q3 30 16 4Q33 18 22 43M26 57Q24 35 39 26Q43 44 26 57M38 82Q13 80 4 57Q28 58 38 82M48 69Q52 47 77 49Q71 67 48 69M66 109Q40 129 16 101Q42 93 66 109M74 110Q55 91 71 73Q84 88 74 110M85 115Q95 96 126 102Q112 120 85 115'/%3E%3Cg fill='%23892a42'%3E%3Ccircle cx='55' cy='35' r='7'/%3E%3Ccircle cx='103' cy='84' r='8'/%3E%3Ccircle cx='89' cy='74' r='6'/%3E%3C/g%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23sprig' stroke='%23fffdfb' stroke-width='6' stroke-linejoin='round'/%3E%3Cuse href='%23sprig'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .church-hero-image { overflow: hidden; border-radius: inherit; }
 .church-hero-photo {
@@ -459,6 +496,16 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
 .church-event a:first-of-type { display: block; }
 .church-event .church-photo { max-width: 30rem; margin-top: .4rem; }
 
+.church-home-intro { position: relative; }
+.church-home-intro::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: clamp(10px, 1.8vw, 30px);
+  background: var(--church-paper);
+  border-radius: 34% 66% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
+}
 .church-home-intro { background: var(--church-paper); color: var(--church-ink); }
 .church-home-intro .church-split { gap: clamp(1.5rem, 5vw, 4.25rem); }
 .church-anniversary-link {
@@ -475,7 +522,7 @@ body.sqs-seven-one { overflow-wrap: anywhere; }
 .church-home-worship .church-split { gap: clamp(1.5rem, 5vw, 4rem); }
 .church-home-worship p { max-width: 47ch; color: inherit; }
 .church-verse { margin: 1.5rem 0 0; padding-inline-start: 1rem; border-inline-start: 2px solid #ffd58c; }
-.church-verse p { margin: 0; }
+.church-verse p { margin: 0 0 .35em; font: italic clamp(1.25rem, 2vw, 1.65rem)/1.4 Georgia, serif; }
 .church-verse cite { font-size: .9em; color: #ffd58c; }
 .church-video {
   display: block;
@@ -940,6 +987,7 @@ main .gallery-masonry-item img {
     animation: church-rays 480ms 540ms ease-out backwards;
   }
   .church-page-heading .church-shell { animation: church-arrive 520ms ease-out; }
+  .church-hero h1 span::after,
   .church-page-heading h1::after {
     /* Keep the curved clip-path while painting the stroke from the left. */
     transform-origin: left center;
@@ -1014,8 +1062,7 @@ main .gallery-masonry-item img {
     .church-hero h1:hover span {
       translate: 0 -.2rem;
       rotate: 1deg;
-      background-color: #f2d5a7;
-      box-shadow: 0 .2rem .5rem #67474b26;
+
     }
     .church-hero-frame:hover { box-shadow: var(--church-shadow-hover); }
     .church-hero-frame:hover .church-hero-photo { scale: 1.035; }
@@ -1034,4 +1081,107 @@ main .gallery-masonry-item img {
     .church-menu-icon::before,
     .church-menu-icon::after { transition: transform 180ms ease-out; }
   }
+}
+
+/* Caveat Bold, subset for the greeting.
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+@font-face {
+  font-family: "Caveat Welcome";
+  font-weight: 700;
+  font-display: swap;
+  src: url("data:font/woff;base64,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") format("woff");
 }
